@@ -89,17 +89,77 @@ node -v                   # Verifica a versão do Node.js instalada
 
 ---
 
-## Git — checagem e configurações básicas
+## Git — checagem, configurações e primeiro sincronismo (SSH)
+
+Esta seção cobre o essencial para criar o repositório local, fazer o **primeiro commit** e sincronizar com o repositório remoto usando **SSH** (*Secure Shell*: protocolo de acesso seguro).
+
+### Checagem e configurações básicas
 
 Configuração mínima do Git para garantir que os commits sejam registrados com identidade correta e com comportamento adequado no Windows.
 
 ```bash
-git --version                                   # Verifica a versão do Git instalada
-git config --list                                # Lista as configurações do Git
+git --version                                        # Verifica a versão do Git instalada
+git config --list                                     # Lista as configurações do Git
 
-git config --global user.name "Seu Nome"         # Configura o nome do usuário
+git config --global user.name "Seu Nome"              # Configura o nome do usuário
 git config --global user.email "seu.email@example.com" # Configura o email do usuário
 
-git config --global core.editor "notepad"        # Configura o editor padrão
-git config --global core.autocrlf true           # Ajusta conversão de quebras de linha no Windows
+git config --global core.editor "notepad"             # Configura o editor padrão
+git config --global core.autocrlf true                # Ajusta conversão de quebras de linha no Windows
+```
+
+### Validar autenticação SSH com o GitHub
+
+Usado para confirmar que a chave SSH já está funcionando com sua conta do GitHub.
+
+```bash
+ssh -T git@github.com                                 # Testa autenticação SSH no GitHub
+```
+
+### Primeiro commit (projeto criado localmente)
+
+Use quando você já tem a pasta do projeto e quer iniciar o versionamento.
+
+```bash
+git init                                              # Inicializa o repositório local (cria a pasta .git)
+git status                                            # Mostra o estado atual (arquivos novos/modificados)
+
+git add .                                             # Adiciona todos os arquivos para "stage" (preparar commit)
+git commit -m "chore: initial commit"                 # Primeiro commit (registro inicial do projeto)
+```
+
+### Conectar ao repositório remoto via SSH e fazer o primeiro push
+
+Aqui configuramos o remoto **origin** (nome padrão do remoto) e enviamos o histórico para o GitHub pela primeira vez.
+
+```bash
+git branch -M main                                    # Garante o nome do branch principal como main
+git remote add origin git@github.com:USUARIO/REPO.git  # Associa o remoto (SSH)
+
+git remote -v                                         # Confere os remotos configurados
+git push -u origin main                               # Primeiro push; -u define o upstream (padrão) para próximos pushes
+```
+
+### Fluxo do dia a dia (commits posteriores + sincronismo)
+
+Ciclo básico para manter local e remoto alinhados após o primeiro push.
+
+```bash
+git status                                            # Verifica o que mudou
+git pull origin main                                  # Baixa atualizações do remoto (sincroniza)
+
+git add -A                                            # Adiciona todas as alterações (inclui remoções)
+git commit -m "feat: descreva a mudança"              # Cria um novo commit
+
+git push                                              # Envia commits para o remoto (após o -u, fica simples)
+```
+
+### Comandos de consulta rápida (úteis)
+
+Comandos curtos para auditar histórico, branch e remoto.
+
+```bash
+git log --oneline                                     # Histórico resumido de commits
+git branch                                            # Mostra o branch atual e os existentes
+git remote -v                                         # Confere URLs do remoto (SSH)
 ```
